@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feinstaub-Map Deutschland – PM2.5 &amp; PM10</title>
+<link rel="stylesheet" href="vendor/leaflet.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<div class="brand-stripe" aria-hidden="true"></div>
+<header>
+  <div class="title">
+    <h1>Feinstaub über Deutschland</h1>
+    <p class="sub">Stündliche PM2.5- und PM10-Messwerte offizieller Messstationen (Umweltbundesamt &amp; Länder)</p>
+  </div>
+  <div class="stand">
+    <span id="stand-badge">Datenstand: –</span>
+  </div>
+  <div class="toggle" role="group" aria-label="Feinstaubfraktion wählen">
+    <button id="btn-pm25" class="active" type="button">PM2.5</button>
+    <button id="btn-pm10" type="button">PM10</button>
+  </div>
+  <div class="toggle" role="group" aria-label="Messstationen ein-/ausblenden">
+    <span class="toggle-label">Stationen Anzeigen</span>
+    <button id="btn-st-ja" class="active" type="button">Ja</button>
+    <button id="btn-st-nein" type="button">Nein</button>
+  </div>
+</header>
+
+<div id="map"></div>
+<div id="param-label" aria-live="polite">PM2.5</div>
+
+<div id="controls">
+  <button id="btn-play" type="button" title="Zeit abspielen">▶</button>
+  <input id="slider" type="range" min="0" max="0" step="1" value="0"
+         aria-label="Zeitpunkt wählen">
+  <div id="time-label">–</div>
+  <div id="legend">
+    <div class="grad" id="legend-grad"></div>
+    <div class="ticks"><span>0</span><span id="legend-mid"></span><span id="legend-max"></span></div>
+    <div class="legend-title" id="legend-title">PM2.5 in µg/m³</div>
+  </div>
+</div>
+
+<footer>
+  Daten: <a href="https://luftdaten.umweltbundesamt.de/">Umweltbundesamt</a> mit Daten der
+  Messnetze der Länder und des Bundes · Lizenz:
+  <a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland – Namensnennung – 2.0</a> ·
+  Karte: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende ·
+  Grenzverlauf: © <a href="https://www.naturalearthdata.com/">Natural Earth</a>
+  <span class="note">Aktuelle Jahreswerte sind vorläufig und können Lücken enthalten
+  (Qualitätssicherung erfolgt im Folgejahr).</span>
+</footer>
+
+<script src="vendor/leaflet.js?v=2"></script>
+<script src="vendor/leaflet-heat.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
+</body>
+</html>

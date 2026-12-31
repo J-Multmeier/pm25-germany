@@ -1,0 +1,291 @@
+/* Feinstaub-Map Deutschland — TotalEffects brand theme (v13 tokens) */
+
+@font-face {
+  font-family: "Manrope";
+  src: url("../vendor/fonts/Manrope-400.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../vendor/fonts/Manrope-500.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../vendor/fonts/Manrope-700.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../vendor/fonts/Manrope-800.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --te-navy: #17243B;
+  --te-pink: #F34399;
+  --te-pink-dark: #B14AE4;
+  --te-purple: #A54BE4;
+  --te-purple-mid: #455CEB;
+  --te-blue: #648AF4;
+  --te-cyan: #12BDEB;
+  --te-white: #FFFFFF;
+  --te-off-white: #F7F8FC;
+  --te-muted: #6B7A99;
+  --te-border: #E2E8F0;
+  --te-gradient-main: linear-gradient(100deg, #F34399 0%, #A54BE4 48%, #12BDEB 100%);
+  --te-radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--te-off-white);
+  color: var(--te-navy);
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+}
+
+.brand-stripe {
+  height: 4px;
+  flex: none;
+  background: var(--te-gradient-main);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: var(--te-white);
+  border-bottom: 1px solid var(--te-border);
+  z-index: 1001;
+}
+
+header h1 {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--te-navy);
+}
+
+header .sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--te-muted);
+}
+
+.stand {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+#stand-badge { font-size: 13px; font-weight: 700; color: var(--te-navy); }
+
+.toggle { display: flex; gap: 6px; }
+
+.toggle-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--te-navy);
+  align-self: center;
+  margin-right: 2px;
+  white-space: nowrap;
+}
+
+.toggle button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--te-border);
+  background: var(--te-white);
+  color: var(--te-navy);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.toggle button:hover { border-color: var(--te-purple); }
+
+.toggle button.active {
+  background: var(--te-navy);
+  border-color: var(--te-navy);
+  color: var(--te-white);
+}
+
+#map { flex: 1; min-height: 0; background: var(--te-off-white); }
+
+#param-label {
+  position: absolute;
+  top: 66px;
+  right: 16px;
+  z-index: 1000;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--te-navy);
+  color: var(--te-white);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 4px 14px rgba(23, 36, 59, 0.25);
+}
+
+/* mute the basemap so the density overlay reads first */
+.leaflet-tile-pane { filter: grayscale(1); }
+
+/* boost the heat canvases */
+.leaflet-overlay-pane canvas { filter: saturate(1.35) brightness(1.03); }
+
+#controls {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 44px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--te-border);
+  border-radius: var(--te-radius);
+  box-shadow: 0 6px 24px rgba(23, 36, 59, 0.14);
+  width: min(760px, calc(100% - 32px));
+}
+
+#btn-play {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--te-border);
+  background: var(--te-white);
+  color: var(--te-navy);
+  font-size: 14px;
+  cursor: pointer;
+  flex: none;
+  transition: border-color 0.15s ease;
+}
+
+#btn-play:hover { border-color: var(--te-purple); }
+
+#slider { flex: 1; accent-color: var(--te-purple); min-width: 80px; }
+
+#time-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--te-navy);
+  white-space: nowrap;
+  min-width: 175px;
+  text-align: center;
+}
+
+#legend { display: flex; flex-direction: column; gap: 3px; min-width: 130px; }
+#legend .grad { height: 8px; border-radius: 4px; }
+#legend .ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--te-muted);
+}
+#legend .legend-title { font-size: 10.5px; color: var(--te-muted); }
+
+footer {
+  padding: 6px 16px;
+  font-size: 11px;
+  color: var(--te-muted);
+  background: var(--te-white);
+  border-top: 1px solid var(--te-border);
+  z-index: 1001;
+}
+
+footer a { color: var(--te-purple); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer .note { margin-left: 8px; }
+
+.muted { color: var(--te-muted); }
+
+/* leaflet chrome in brand colors */
+.leaflet-container { font-family: inherit; background: var(--te-off-white); }
+
+.leaflet-popup-content-wrapper {
+  background: var(--te-white);
+  color: var(--te-navy);
+  border-radius: 10px;
+  border: 1px solid var(--te-border);
+  box-shadow: 0 6px 24px rgba(23, 36, 59, 0.18);
+}
+
+.leaflet-popup-tip { background: var(--te-white); }
+.leaflet-popup-content { font-size: 12.5px; font-weight: 500; line-height: 1.5; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--te-muted); }
+
+.leaflet-bar a {
+  color: var(--te-navy);
+  background: var(--te-white);
+  border-bottom: 1px solid var(--te-border);
+}
+
+/* crisp city names above mask + heat (OSM's own labels get veiled/cut) */
+.city-icon-hidden { background: transparent; border: none; }
+
+.leaflet-tooltip.city-tip {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--te-navy);
+  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 5px #fff,
+               0 0 8px #fff, 0 0 11px #fff;
+  pointer-events: none;
+}
+
+.leaflet-tooltip.city-tip--foreign {
+  color: var(--te-muted);
+  font-weight: 600;
+}
+
+.leaflet-tooltip.city-tip::before { display: none; }
+
+.error-banner {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1002;
+  background: var(--te-white);
+  color: var(--te-navy);
+  border: 1px solid var(--te-border);
+  border-left: 4px solid var(--te-pink);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  max-width: 90%;
+  box-shadow: 0 6px 24px rgba(23, 36, 59, 0.14);
+}

@@ -1,0 +1,6 @@
+# generated at runtime / local-only artifacts
+logs/
+state/refresh.lock
+site/data/
+*.tmp
+__pycache__/
