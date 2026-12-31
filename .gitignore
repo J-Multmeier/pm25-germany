@@ -1,6 +1,7 @@
 # generated at runtime / local-only artifacts
 logs/
-state/refresh.lock
+state/
+data/
 site/data/
 *.tmp
 __pycache__/

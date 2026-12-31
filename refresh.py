@@ -170,7 +170,12 @@ def run(args):
                   or (now - last_sweep).total_seconds() > SWEEP_MAX_AGE_H * 3600)
 
     pm_state = state.get("pm") or {}
-    if need_sweep:
+    if args.pm_list:
+        with open(args.pm_list, encoding="utf-8") as f:
+            pm_state = {c: {} for c in json.load(f)}
+        targets = sorted(c for c in pm_state if c in active)
+        mode = "pm-list"
+    elif need_sweep:
         targets = sorted(active)
         mode = "sweep"
     else:
@@ -318,6 +323,8 @@ def main():
                     help="force a full station sweep (rediscover PM stations)")
     ap.add_argument("--window", type=int, default=WINDOW_HOURS,
                     help="hours of history to keep (default %d)" % WINDOW_HOURS)
+    ap.add_argument("--pm-list",
+                    help="JSON file with known PM station codes; skips discovery")
     args = ap.parse_args()
 
     os.makedirs(STATE_DIR, exist_ok=True)
